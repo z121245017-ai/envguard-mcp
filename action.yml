@@ -1,0 +1,63 @@
+name: 'EnvGuard Secret Leak & .env Drift Gate'
+description: 'Catch NEXT_PUBLIC_/VITE_ client-bundle secret leaks, 3-runtime .env parser bugs, and .env.example / Docker Compose drift in PRs.'
+author: 'z121245017-ai'
+
+branding:
+  icon: 'lock'
+  color: 'green'
+
+inputs:
+  workspace:
+    description: 'Workspace directory to scan (defaults to GITHUB_WORKSPACE or current directory).'
+    required: false
+    default: '.'
+  env-file:
+    description: 'Optional relative path to a target .env or staging template file to inspect for parser divergence and client-bundle leaks.'
+    required: false
+    default: ''
+  env-example:
+    description: 'Relative path to .env.example used for undocumented variable drift checks.'
+    required: false
+    default: '.env.example'
+  compose-file:
+    description: 'Optional relative path to docker-compose.yml / compose.yaml (auto-detected when omitted).'
+    required: false
+    default: ''
+  code-paths:
+    description: 'Comma-separated source directories or files scanned for process.env / import.meta.env / os.environ references.'
+    required: false
+    default: '.'
+  fail-on-client-leaks:
+    description: 'Exit 1 when server secrets, private keys, DB URLs, or service_role JWTs are exposed under NEXT_PUBLIC_, VITE_, NUXT_PUBLIC_, REACT_APP_, or EXPO_PUBLIC_.'
+    required: false
+    default: 'true'
+  fail-on-example-drift:
+    description: 'Exit 1 when variables referenced in source code or Docker Compose are undocumented in .env.example.'
+    required: false
+    default: 'true'
+  fail-on-parser-divergence:
+    description: 'Exit 1 when an inspected .env file diverges across Node dotenv, docker --env-file, and POSIX sh / Docker Compose.'
+    required: false
+    default: 'true'
+  ignore:
+    description: 'Comma-separated directory names skipped during recursive source scanning.'
+    required: false
+    default: 'node_modules,.git,dist,build,coverage,.next,.nuxt,vendor,test,tests'
+
+outputs:
+  verdict:
+    description: 'Overall gate verdict (PASSED or BLOCKED).'
+  safety-score:
+    description: 'Deterministic EnvGuard safety score (0-100).'
+  client-leaks-found:
+    description: 'Count of client-bundle secret exposure findings.'
+  example-drift-found:
+    description: 'Count of source/Compose environment variables missing from .env.example.'
+  parser-divergences-found:
+    description: 'Count of 3-runtime .env parser divergence findings.'
+  report-json:
+    description: 'Redacted JSON summary of findings (raw secret values are never included).'
+
+runs:
+  using: 'node20'
+  main: 'bin/github-action.mjs'

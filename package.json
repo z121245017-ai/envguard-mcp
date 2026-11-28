@@ -1,0 +1,40 @@
+{
+  "name": "envguard-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency offline MCP server, CLI, and GitHub Action for 3-runtime .env parser divergence auditing, NEXT_PUBLIC_/VITE_ client-bundle secret leak detection, and 4-way Docker Compose & code drift verification.",
+  "type": "module",
+  "license": "MIT",
+  "author": "z121245017-ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/z121245017-ai/envguard-mcp.git"
+  },
+  "homepage": "https://github.com/z121245017-ai/envguard-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/z121245017-ai/envguard-mcp/issues"
+  },
+  "bin": {
+    "envguard-mcp": "./bin/envguard-mcp.mjs",
+    "envguard-action": "./bin/github-action.mjs"
+  },
+  "main": "./src/mcpServer.mjs",
+  "scripts": {
+    "start": "node ./bin/envguard-mcp.mjs",
+    "test": "node --test ./test/mcp.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "dotenv",
+    "docker-compose",
+    "environment-variables",
+    "secret-scanning",
+    "nextjs",
+    "vite",
+    "devsecops",
+    "github-actions"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

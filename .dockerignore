@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+npm-debug.log*
+.DS_Store
+*.log
+coverage
+.env
+.env.*
+*.pem
+test
