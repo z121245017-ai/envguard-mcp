@@ -2,6 +2,10 @@
 
 [![z121245017-ai/envguard-mcp MCP server](https://glama.ai/mcp/servers/z121245017-ai/envguard-mcp/badges/score.svg)](https://glama.ai/mcp/servers/z121245017-ai/envguard-mcp)
 
+> - **Interactive Browser Sandbox (6 Tools, Zero Upload)**: **[https://z121245017-ai.github.io/try/](https://z121245017-ai.github.io/try/)** — Test companion DevSecOps, supply-chain, and PII sanitization engines in browser RAM (`connect-src 'none'`).
+> - **Open-Core Edition Split**: This MIT repo provides the full local CLI, `stdio` MCP server, and `@v1` GitHub Action; NovaCraft's commercial Pro line provides portable air-gapped single-file HTML workbenches and batch compliance reports for internal teams.
+> - **Self-Serve Commercial Checkout**: Unlock individual Pro studios (`$6.90–$9.90`) or the **8-in-1 Offline Developer Suite (`$29.00`)** via Base `USDC` / BSC `USDT` at **[https://z121245017-ai.github.io/try/](https://z121245017-ai.github.io/try/)**.
+
 Zero-dependency, 100% offline **Model Context Protocol (`MCP`) Server**, **CLI**, and **GitHub Action** enabling AI coding agents (Claude Desktop, Claude Code, Cursor, Windsurf, Antigravity) and pull-request CI pipelines to catch:
 1. **3-Runtime `.env` Parser Divergences** across Node `dotenv` v16, `docker run --env-file`, and POSIX `sh` / `docker compose` (inline `#` password truncation, literal `"..."` quotes in Docker, `$2b$12$` bcrypt corruption, `export ` rejections, and Windows `CRLF` `\r` trailing bytes).
 2. **Frontend Bundle Secret Leaks** where private keys, database URIs, live API secrets, or Supabase `service_role` JWTs are accidentally exposed under `NEXT_PUBLIC_`, `VITE_`, `NUXT_PUBLIC_`, `REACT_APP_`, `EXPO_PUBLIC_`, or `PUBLIC_`.
